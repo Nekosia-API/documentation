@@ -4,7 +4,7 @@ desc: Learn about the rate limits for Nekosia and how they work. Find out what h
 tags: [ratelimits, nekosia api ratelimits, nekosia api docs ratelimits, nekosia api rate limits, nekosia api rate limiting]
 canonical: ratelimits
 createdAt: 28.07.2024
-updatedAt: 1.06.2026
+updatedAt: 13.12.2026
 ---
 
 # Rate Limits {#ratelimits}
@@ -12,7 +12,14 @@ The Nekosia API applies rate limits to ensure the stability and security of the 
 These limits are designed to prevent server overload and ensure equal access to resources for all Users. Below are the detailed limits for different parts of the Service.
 
 ## nekosia.cat {#nekosia-cat}
-- A maximum of `96 requests` to the server within `140 seconds`.
+The general website limit is `96 requests` per `140 seconds`. Additional limits apply to these actions. Actions listed together share a counter.
+
+| Action | Requests | Window |
+|---|---:|---|
+| Local registration, sign-in, and password reset submissions | 10 | 5 minutes |
+| Voting and following or unfollowing | 20 | 1 minute |
+| Submitting corrections | 10 | 10 minutes |
+| Newsletter unsubscribe requests | 5 | 5 minutes |
 
 ## api.nekosia.cat {#api-nekosia-cat}
 - A maximum of `300 requests` to the server within `5 minutes`.
@@ -28,10 +35,9 @@ Therefore, Cloudflare may apply its own request limits. If these limits are exce
 If the rate limits are exceeded, the server will return an `HTTP 429` response, which means `Too Many Requests`.
 
 ### Consequences of Exceeding Limits {#consequences}
-Exceeding the limits results in temporary blocking of access to the API for the User or server from which the request originated.
-The block may last from a few minutes to a few hours, depending on the severity of the limit violation.
-In the case of repeated violations, the User may be permanently blocked.
-Such actions will be treated as an attempt to overload the server or a DDoS attack. Attack incidents will be reported to the [AbuseIPDB](https://abuseipdb.com) and [SniffCat](https://sniffcat.com) databases.
+If you receive HTTP `429`, pause requests and follow the `Retry-After` header if present. Reduce your request rate before resuming. Repeated abuse or attempts to bypass limits may result in a permanent block.
+
+A 429 response alone does not establish that an attack occurred. Separately, Cloudflare firewall events that match our reporting rules may trigger [automated abuse reports](https://nekosia.cat/documentation?page=privacy-policy#abuse-reports) to AbuseIPDB or SniffCat.
 
 ## Contact and Support {#contact-support}
 If you have any questions or issues related to rate limits, contact us by sending an email to support@nekosia.cat.

@@ -4,7 +4,7 @@ desc: Detailed version history of Nekosia API, including updates, new features, 
 tags: [changelog, changelogs, nekosia changelog, nekosia api changelog, nekosia api version history, nekosia version history, nekosia api docs changelog, version history, api updates, nekosia updates]
 canonical: changelog
 createdAt: 28.07.2024
-updatedAt: 16.10.2026
+updatedAt: 13.12.2026
 ---
 
 # Changelog {#changelog}
@@ -13,6 +13,12 @@ Not all changes are documented here; we record only the most significant ones th
 We use [semantic versioning](https://nekosia.cat/documentation?page=introduction#semver).
 
 Entries are sorted from newest to oldest. Labels: `[WWW]`, `[API]`, `[CDN]`, `[CRON]`.
+
+### [WWW] [API] Terms and privacy updates {#terms-20261213}
+
+1. Automated API requests must identify the application and version, with a working project URL or a public, monitored contact email. Existing integrations have 30 days from publication to comply. See [examples and exceptions](https://nekosia.cat/documentation?page=tos#api-user-agent).
+2. The [Terms of Service](https://nekosia.cat/documentation?page=tos) prohibit scraping, bulk downloads, and AI training. They also clarify the rules for donations, commercial projects, and direct image links.
+3. The [Privacy Policy](https://nekosia.cat/documentation?page=privacy-policy) and [Cookies Policy](https://nekosia.cat/documentation?page=cookies) explain request logging, automated abuse reports, registration checks, and browser storage.
 
 ### [API] v1.4.0-rc.1+20261016 {#api-20261016}
 1. Added `metadata.original.colorProfile` and `metadata.compressed.colorProfile` fields, which contain the name of the ICC color profile embedded in the image file. If the file has no color profile, the value is `null` (meaning sRGB should be assumed).

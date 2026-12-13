@@ -1,81 +1,167 @@
 ---
 title: Terms of Service
-desc: Terms of Service for Nekosia API and Booru - usage rules, attribution requirements, copyright policies, and commercial use guidelines.
-tags: [nekosia, api terms of service, nekosia api, booru guidelines, copyright, attribution, dmca, commercial use, anime api, legal compliance]
+desc: Rules for Nekosia Booru, the API, and the CDN, including restrictions on scraping, bulk downloads, AI training, and commercial use.
+tags: [nekosia, terms of service, nekosia api, booru, user-agent, copyright, attribution, dmca, commercial use, rate limits]
 canonical: tos
 createdAt: 18.08.2024
-updatedAt: 1.06.2026
+updatedAt: 13.12.2026
 ---
 
-# Nekosia API Terms {#nekosia-api-terms}
+# Nekosia Terms of Service {#nekosia-api-terms}
 
-## Introduction {#introduction}
-Welcome to the Nekosia API! 😻 By using our Service, you agree to comply with the following terms.
-Please read them carefully to understand your rights and responsibilities as a User of our platform.
-These terms govern access to our API and the use of resources such as anime images. Remember that using the API signifies full acceptance of these terms.
+This version takes effect on publication. Existing integrations have [30 days to update their User-Agent](#api-user-agent).
 
-## §0 Definitions {#definitions}
-See the [Definitions](https://nekosia.cat/documentation?page=definitions) document to familiarize yourself with the terms used in this document.
+## Welcome to Nekosia! 😻 {#introduction}
 
-## 1. Attribution {#api-attribution}
-Although Nekosia does not require mandatory attribution for the project itself, we appreciate it if you choose to include a link to [nekosia.cat](https://nekosia.cat) in your project description or mention that your work utilizes the Nekosia API.
-This would be very kind of you. An example of attribution might look like this:
-```html
-This project is powered by <a href="https://nekosia.cat" target="_blank" title="Enhance your projects with the magic of anime and a touch of feline charm meow~~! Discover why switching to Nekosia is the purrfect choice!">Nekosia API</a>.
-```
-The above example is optional and can be tailored to your needs.
+These terms cover the Nekosia website, including Booru, the public image API, and the CDN. By using the service, you agree to these terms. If you build an app, start with the [API rules](#api-terms-of-use). If you publish images, check the [artist credit requirements](#api-artist-attribution).
 
-## 2. Terms of Use {#api-terms-of-use}
+### Definitions and privacy {#definitions}
+
+Ayomi operates Nekosia. In these terms, "we" means Nekosia and "you" means anyone using the service, with or without an account. See the [Definitions](https://nekosia.cat/documentation?page=definitions) for other terms. Our [Privacy Policy](https://nekosia.cat/documentation?page=privacy-policy) and [Cookies Policy](https://nekosia.cat/documentation?page=cookies) explain how we handle your data.
+
+## 1. Using Nekosia responsibly {#responsible-use}
+
+Follow the [rate limits](https://nekosia.cat/documentation?page=ratelimits) for the website, API, and CDN. If you receive an HTTP `429 Too Many Requests` response, pause your requests before retrying. Do not bypass limits or access controls, interfere with the service, or use it to harm others.
+
+Use Nekosia lawfully. Do not distribute illegal material or malware, harass others, commit fraud, or violate anyone's privacy or intellectual property rights.
+
+### Technical requirements {#technical-requirements}
+
+Use a current browser with HTTPS support. Interactive features may require JavaScript, and sign-in and guest voting require cookies. API clients need HTTPS and JSON support. You can stop using the service at any time by discontinuing requests and, if you have an account, [requesting deletion](#booru).
+
+### Scraping and bulk downloads {#scraping}
+
+**Scraping Nekosia and downloading images in bulk are prohibited**, even if you stay within the rate limits. This applies across Booru, the API, and the CDN. Do not spread requests across accounts, IP addresses, or devices to work around these restrictions.
+
+Do not systematically collect images or metadata to build an archive, mirror, or copy of the catalog. You may save individual images and cache files locally as needed to display them in your app. For example, a gallery may cache the images a visitor views. It may not download an entire category in the background.
+
+### AI training and datasets {#ai-training}
+
+**Do not use images or metadata obtained from Nekosia to train or fine-tune AI models.** This includes creating, expanding, or distributing datasets for that purpose. The restriction applies to commercial and noncommercial projects, including projects that use only a small number of images.
+
+You may use an existing model to classify individual images locally, provided you follow the other rules in these terms. To the extent that we hold the relevant rights, we reserve the right to authorize text and data mining of our catalog. These restrictions do not limit rights that applicable law prevents you from waiving.
+
+### Automated abuse reports {#abuse-reports}
+
+Our security tools analyze Cloudflare firewall events and may automatically report a source IP address to [AbuseIPDB](https://www.abuseipdb.com/) or [SniffCat](https://sniffcat.com/) when an event matches our reporting rules. A report can include the request path and `User-Agent`. Receiving a 429 response alone does not establish that you attacked the service.
+
+See [how reporting works](https://nekosia.cat/documentation?page=privacy-policy#abuse-reports) for details and how to request a review if you think a report was incorrect.
+
+## 2. Booru and accounts {#booru}
+
+You can browse public images without an account. Some features, including bookmarks and correction requests, require you to sign in. Keep your sign-in credentials private and contact us if you suspect someone else has accessed your account.
+
+- **Profiles.** Use only content you have the right to share. Do not impersonate others or publish someone else's private information.
+- **Votes.** Do not use bots, multiple accounts, or other methods to manipulate vote totals.
+- **Corrections.** Suggest changes in good faith. When correcting an artist credit or source, include the original source if you can. We review suggestions before publishing approved changes.
+
+You can request account deletion by emailing [support@nekosia.cat](mailto:support@nekosia.cat). See [account retention](https://nekosia.cat/documentation?page=privacy-policy#retention) for details about unactivated and inactive accounts.
+
+## 3. API rules {#api-terms-of-use}
 
 ### Access to the API {#api-access-to-api}
-The Nekosia API provides access to random anime images as described in our documentation. To ensure fair and appropriate use of the API, all Users are required to adhere to the following rules:
-- **Adherence to query limits**: Each User must comply with the established query limits per minute or hour, as specified in the API documentation. These limits are essential to ensure equal access to resources for all Users. Abusing these limits or attempting to bypass them may result in temporary suspension of API access, and in cases of serious violations, permanent blocking of access.
-- **Responsible use**: The API should be used according to its intended purpose. Any attempts to manipulate API functionality, bypass security measures, or use the API in a way that could harm other Users will be considered a serious violation of the Terms of Use. In extreme cases, such as intentional and repeated abuse, your IP address may be reported to [AbuseIPDB](https://abuseipdb.com) and [SniffCat](https://sniffcat.com).
 
-### Content {#api-content}
-All images provided by the Nekosia API are the property of their original creators and artists. By using the API, you agree to adhere to the following rules:
-- **Legal compliance**: The User must ensure that the use of content available through the API complies with applicable laws, including fair use principles. Nekosia is not responsible for any copyright violations resulting from improper use of the materials by Users.
-- **Respect for copyright**: Content available through the API may not be used in a way that infringes on the creators' copyrights. Each user is responsible for obtaining any necessary licenses or permissions from rights holders if required. Failure to comply with these rules may result in restriction or revocation of API access.
+You can use the public API for free in noncommercial projects. Follow the [API documentation](https://nekosia.cat/documentation?page=getting-started) and the [API rate limits](https://nekosia.cat/documentation?page=ratelimits#api-nekosia-cat). The same rules apply when you use a wrapper or HTTP library.
 
-### Artist Attribution {#api-artist-attribution}
-When publishing images sourced from the Nekosia API, **you are required to provide the artist's name** if this information is available in the API response. Adding a link to the artist's social media, profile, and/or original source is strongly recommended whenever possible. This attribution is not only a sign of respect for the creators but also helps promote their work. Failure to provide proper attribution may result in restrictions on API access or other consequences.
+### Application identification (User-Agent) {#api-user-agent}
 
-### Commercial Use {#api-commercial-use}
-**YOU MAY NOT** use the Nekosia API for commercial purposes without prior written consent.
-Commercial use includes any activity that generates income or supports commercial activities, including but not limited to, using the API in products or Services that are sold or licensed.
-If you plan to use the API for commercial purposes, you must contact the Administrator to obtain the appropriate permissions.
-Any commercial use of the API without consent may result in immediate blocking of access to the API and potential legal consequences.
+**Every automated API request must identify the application sending it.** Set the `User-Agent` header to your application's name and current version, separated by a slash, followed by at least one of the following in parentheses.
 
-### Use of Name {#api-use-of-name}
-You **may not** use the name "Nekosia" or the Nekosia logo in a way that could mislead third parties into believing you own the site, application, or other resource, or that you are affiliated with us, unless you obtain explicit, written permission.
-Any unauthorized use of the name or logo will be treated as a violation of intellectual property rights.
+- A working link to the project's website or repository, prefixed with `+` (preferred).
+- A working public email address for project inquiries, prefixed with `contact:`. You must monitor the inbox so we can reach you about your integration.
 
-### Use of Logo {#api-use-of-logo}
-You may use our logo on your website or in other materials, provided it is in accordance with our branding guidelines.
-We encourage you to inform the administrator of such use by sending an email to support@nekosia.cat.
-In some cases, we may ask for verification to ensure that the logo is used in the appropriate context and in accordance with our guidelines.
+Use your actual project details and keep them up to date. You can use your own versioning scheme. Each line below is a separate example.
 
-## 3. Changes to the Terms {#api-changes-to-terms}
-We reserve the right to make changes to these terms at any time.
-We will inform you of any changes by publishing a new version of the document on the website.
-Users are encouraged to regularly check the Terms to stay informed of any changes. Continued use of the API after changes have been made constitutes acceptance of the new terms.
+```http
+User-Agent: NekoBot/2.4.1 (+https://github.com/example/NekoBot)
+User-Agent: AnimeGallery/2026.12 (+https://example.com)
+User-Agent: NekoBot/2.4.1 (contact: dev@example.com)
+User-Agent: NekoBot/2.4.1 (+https://example.com; contact: dev@example.com)
+```
 
-## 4. DMCA {#api-dmca}
-If you believe that any content available through the Nekosia API infringes on your copyrights, please report such an infringement in accordance with the Digital Millennium Copyright Act (DMCA).
-The report should include:
-- **Identifier (ID) or link to the material**: Provide the ID or link to the material that allegedly infringes on the copyrights and that should be removed or access to it should be blocked.
-- **Information about your work**: If your work is available on a platform such as Pixiv, provide a link to it and to your profile on that platform.
-- **Statement of truthfulness**: A statement that the information contained in the report is accurate and that you are the copyright owner or a person authorized to act on behalf of the copyright owner.
+**Use public contact details.** Your header may appear in access logs and public abuse reports. If you choose email, we recommend a dedicated project address. Never include passwords, API keys, or end users' personal details.
 
-DMCA requests should be sent to support@nekosia.cat. We are committed to taking action promptly after receiving a report that complies with the DMCA, provided it reaches us at all.
+A missing or empty header, a library default such as `python-requests/2.32.3`, or a name and version alone such as `MyBot/1.0` does not meet this requirement. Do not copy example values, invent contact details, impersonate browsers or other apps, or rotate identifiers to hide your application's identity.
 
-## 5. Termination of Service {#api-termination-of-service}
-We reserve the right to suspend or terminate access to the API at any time, without prior notice, for any reason.
+**Exceptions.** You may keep the default header when testing individual requests manually, for example in curl or Postman. Code running directly in a browser may use the browser's own header when the browser controls it. Scheduled scripts, bots, and server-side requests from web apps must identify themselves.
 
-## 6. Governing Law {#api-governing-law}
-These terms are governed by the laws of Poland and, where applicable, the law of the European Union.
-Any disputes arising from the use of the API will be resolved in accordance with Polish law.
-Users agree to submit to the jurisdiction of the Polish courts competent for the Administrator's place of residence.
+**Transition period.** New integrations must comply from their first request. Integrations already in use when we first publish this requirement have 30 days from that publication date to comply. After the applicable deadline, we may restrict or block noncompliant requests without advance notice.
 
-## 7. Contact {#api-contact}
-If you have any questions regarding these Terms of Use, please email support@nekosia.cat. We strive to respond to all inquiries within 48 hours.
+### Commercial use {#api-commercial-use}
+
+**You must obtain our written permission before using the API to earn revenue or support a commercial activity.** The following examples explain how this applies to common projects.
+
+| Project | Permission required |
+|---|---|
+| Free, noncommercial Discord bot or open-source app | No |
+| Otherwise noncommercial project accepting voluntary donations through Ko-fi, Buy Me a Coffee, or similar services, with no perks in return | No |
+| Ad-supported app or website | Yes |
+| Paid app, subscription service, or bot with premium features | Yes, even if the Nekosia features are free |
+| Reselling API access or redistributing the catalog through another API | Separate written permission |
+
+To request permission, email [support@nekosia.cat](mailto:support@nekosia.cat) with a description of your project, how it uses Nekosia, and how you fund it. Commercial approval alone does not authorize scraping, bulk downloads, or AI training.
+
+## 4. Images and attribution {#api-content}
+
+Artists and other rights holders retain their rights to their work. Access through Booru or the API, crediting an artist, and permission to use the API commercially do not grant you a license to reproduce or distribute an image. You are responsible for complying with applicable law and obtaining any permissions your use requires.
+
+### Direct image links and the CDN {#cdn}
+
+You may display images directly from the CDN using the URLs returned by the API in integrations that follow these terms. Do not use the CDN as a standalone file hosting service or for bulk transfers. Images may be updated or removed, and their URLs may change. Your app should handle unavailable images.
+
+### Image ratings and metadata {#image-metadata}
+
+Nekosia includes AI-generated images. Tags, ratings, artist credits, source links, and AI labels can be inaccurate or incomplete. Filters may miss content you want to exclude. If you build an app, you are responsible for choosing content suitable for your audience.
+
+### Crediting artists {#api-artist-attribution}
+
+**When you publish an image from the API, you must credit the artist if the response includes their name.** Use `attribution.artist.username`. We strongly recommend linking to the artist's profile (`attribution.artist.profile`) and original work (`source.url`) when available.
+
+### Crediting Nekosia {#api-attribution}
+
+Crediting Nekosia is optional. We appreciate a mention or a link in your project description, such as “Powered by [Nekosia API](https://nekosia.cat).” This credit does not replace the artist's credit.
+
+## 5. Name and logo {#api-use-of-name}
+
+Do not use the Nekosia name or logo to imply that you own Nekosia or that we endorse, sponsor, or are affiliated with your project without our explicit written permission.
+
+### Using the logo {#api-use-of-logo}
+
+You may use our logo in line with the rules above. The [Nekosia logo](https://nekosia.cat/documentation?page=advertisement#logo) is available for download. We'd love to hear where you're using it. We may ask to see how the logo appears in your project.
+
+## 6. Copyright reports and DMCA notices {#api-dmca}
+
+If you believe an image on Booru or the API infringes your rights, email [support@nekosia.cat](mailto:support@nekosia.cat). Include the Nekosia image ID or URL and identify the original work. A link to the original post and artist profile helps us verify the source.
+
+For a formal [DMCA notice](https://www.copyright.gov/512/), also include the following.
+
+- Your name, mailing address, phone number, and email address.
+- A statement that you believe in good faith that the rights holder, their agent, or the law has not authorized the disputed use.
+- A statement that the information is accurate and, under penalty of perjury, that you are authorized to act on behalf of the owner of the exclusive right at issue.
+- Your physical or electronic signature.
+
+We review reports promptly and may contact you for clarification.
+
+## 7. Availability and access restrictions {#api-termination-of-service}
+
+Maintenance, outages, or security incidents may interrupt access. We cannot guarantee uninterrupted availability.
+
+We may change or retire endpoints, revise response formats and rate limits, add or remove categories and images, or discontinue the service. Whenever possible, we will announce significant changes in advance in the [changelog](https://nekosia.cat/documentation?page=changelog).
+
+We may restrict access to protect the service, address violations of these terms, or comply with legal obligations. We may act without advance notice to stop abuse or block requests that violate the application identification requirement. Serious or repeated violations may lead to a permanent block.
+
+If you think we restricted your access by mistake, email us with the approximate time, time zone, affected feature, and any error message. Please leave out passwords and tokens.
+
+## 8. Changes to these terms {#api-changes-to-terms}
+
+We may update these terms to reflect changes to the service, security needs, or legal requirements. We will publish the revised terms here with an updated date and specify when material changes take effect. Where required by law, we will provide advance notice or ask for your consent.
+
+## 9. Governing law and disputes {#api-governing-law}
+
+Polish law and applicable European Union law govern these terms. If you are a consumer, you retain any mandatory protections that apply in your country of residence. The applicable rules on jurisdiction determine which courts may hear a dispute.
+
+## 10. Contact and complaints {#api-contact}
+
+Email [support@nekosia.cat](mailto:support@nekosia.cat) with questions, complaints, or requests for review. We aim to reply within 48 hours.
+
+For complaints, describe what happened, when it happened, and how you would like us to resolve it. Include a relevant image ID, endpoint, or error message if available. Remove passwords, tokens, and session IDs. We will review the information, ask for clarification if needed, and email you the outcome and our reasons.

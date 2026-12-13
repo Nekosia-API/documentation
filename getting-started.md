@@ -4,7 +4,7 @@ desc: Introductory guide for Nekosia API, covering setup, sending requests, and 
 tags: [getting started, nekosia api getting started, nekosia api docs, api introduction, api guide, nekosia tutorial, api setup, api integration, api examples]
 canonical: getting-started
 createdAt: 28.07.2024
-updatedAt: 21.07.2026
+updatedAt: 13.12.2026
 ---
 
 # Getting Started {#getting-started}
@@ -75,6 +75,17 @@ updatedAt: 21.07.2026
    ```
 
 
+## Identifying your application {#user-agent}
+
+For automated requests, set `User-Agent` to your app's name and current version followed by a project URL or a working public email address you monitor for project inquiries. Replace the sample values with your own. The header can appear in [public abuse reports](https://nekosia.cat/documentation?page=privacy-policy#abuse-reports).
+
+```http
+User-Agent: NekoBot/2.4.1 (+https://example.com)
+User-Agent: NekoBot/2.4.1 (contact: dev@example.com)
+```
+
+The manual curl examples above and the browser demo below can use their default headers. See the [User-Agent requirements](https://nekosia.cat/documentation?page=tos#api-user-agent) for exceptions and the transition period.
+
 ## Examples {#examples}
 Below you will find detailed implementation examples using various programming languages and HTTP libraries. Each example includes code to fetch a random anime image from the Nekosia API.
 
@@ -86,7 +97,9 @@ const axios = require('axios');
 
 const fetchNekoImage = async () => {
    try {
-      const res = await axios.get('https://api.nekosia.cat/api/v1/images/catgirl');
+      const res = await axios.get('https://api.nekosia.cat/api/v1/images/catgirl', {
+         headers: { 'User-Agent': 'NekoBot/2.4.1 (+https://example.com)' }
+      });
       const json = res.data;
 
       console.log(json.image.original.url);

@@ -17,11 +17,23 @@ This policy covers the Nekosia website, Booru, the image API, and the Anime Imag
 
 ## Requests and logs {#types-of-data-collected}
 
-When you connect, the service receives your IP address and technical information needed to deliver the response. Access logs may include your IP address, the route pattern or CDN file path, request method, status, response time, User-Agent, and the referring address supplied by your browser. A referring address may include query parameters. Older logs may also contain requested URLs, searches, tags, API session IDs, and usernames.
+When you connect, the website, API, and CDN can log your IP address, the requested path and query string, HTTP method, status, response time, `User-Agent`, and the referring URL. These URLs can contain searches, tags, usernames, and API session IDs. The website masks the values of `token` and `code` in the requested query string. This masking does not apply to referring URLs or the API and CDN access logs.
+
+If you develop an API client, use a project link or a working public contact email in your `User-Agent`. These details can appear in logs and [automated abuse reports](#abuse-reports). Use a random session ID and keep personal information and secrets out of URLs and headers.
 
 The website access logger excludes request bodies. Older logs may still contain submitted form fields, including email addresses and messages, until the log rotation described below removes them. Avoid including private information in public fields or correction requests.
 
 Nekosia uses these records and short-lived request counters to operate the service, diagnose problems, enforce rate limits, and prevent abuse. The legal basis is a legitimate interest in a reliable and secure service (Article 6(1)(f) GDPR). PM2 rotates application logs on the first day of each month and when a log reaches 10 GiB. It keeps up to 5 archives per log file in addition to the current file, removing the oldest on rotation.
+
+### Automated abuse reports {#abuse-reports}
+
+Nekosia uses automated tools to review Cloudflare firewall events for suspected abuse, including application-layer DDoS attacks and requests flagged by firewall or rate-limit rules. The tools filter events by source and apply exclusions and repeat-report limits. A matching event can trigger a report to [AbuseIPDB](https://www.abuseipdb.com/) or [SniffCat](https://sniffcat.com/) without prior human review. A report can result from a single event and does not establish intent.
+
+Reports include the source IP address and an abuse category. They may also include the event time, firewall action, HTTP method and protocol, request path, and `User-Agent`, including any contact email in that header. **Report details may become public.** Other services may use IP reputation data to restrict traffic, which can affect people sharing an IP address.
+
+The controller relies on a legitimate interest in protecting Nekosia and other networks from abusive traffic (Article 6(1)(f) GDPR). The recipients manage their own publication and retention of reports.
+
+If you think a report is incorrect, email [support@nekosia.cat](mailto:support@nekosia.cat) with the reported IP address, approximate event time and time zone, and a report link if available. The controller will review the event and request a correction or removal from the recipient if the report was inaccurate. You can also [object to this processing](https://nekosia.cat/documentation?page=privacy-policy#users-rights).
 
 ## Accounts and sign-in {#accounts}
 
@@ -74,7 +86,9 @@ You can request account deletion at [support@nekosia.cat](mailto:support@nekosia
 Nekosia’s servers and local backups are in Poland. Only the controller has administrative access to these servers. Nekosia does not sell personal information.
 
 - Cloudflare handles public traffic and protects the service. Turnstile can receive your IP address, browser details, and interaction signals. Cloudflare also acts as a separate controller when improving bot detection. See the [Turnstile privacy notice](https://www.cloudflare.com/turnstile-privacy-policy/).
-- Your chosen sign-in provider, Discord for enabled correction notifications, and OVHcloud for email handle the data described above. Pages that load Google Fonts or the Ko-fi widget send technical requests to those providers, including your IP address. Public profile information is available to other visitors.
+- The registration page loads [hCaptcha](https://www.hcaptcha.com/privacy) to prevent automated sign-ups. Your browser contacts hCaptcha, and Nekosia sends your IP address and challenge response to hCaptcha for verification. The legal basis is the controller's legitimate interest in preventing abuse (Article 6(1)(f)).
+- Your chosen sign-in provider, Discord for enabled correction notifications, and OVHcloud for email handle the data described above. Public profile information is available to other visitors.
+- Pages that load the progress bar from the Sefinek CDN or the homepage view counter from the Sefinek API send technical requests to those services, including your IP address and browser headers. Fonts are served locally. Following a donation or QR code link opens a Ko-fi resource.
 - The controller may disclose information to public authorities if legally required (Article 6(1)(c)).
 
 External providers may process information outside the European Economic Area, including in the United States. The safeguards depend on the recipient and service. The [Cloudflare data processing agreement](https://www.cloudflare.com/cloudflare-customer-dpa/) describes applicable adequacy decisions and EU standard contractual clauses. Contact support for information about a particular transfer and how to obtain a copy of the relevant safeguards.
