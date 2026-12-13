@@ -35,7 +35,7 @@ Therefore, Cloudflare may apply its own request limits. If these limits are exce
 If the rate limits are exceeded, the server will return an `HTTP 429` response, which means `Too Many Requests`.
 
 ### Consequences of Exceeding Limits {#consequences}
-If you receive HTTP `429`, pause requests and follow the `Retry-After` header if present. Reduce your request rate before resuming. Repeated abuse or attempts to bypass limits may result in a permanent block.
+If you receive HTTP `429`, pause requests and follow the `Retry-After` header if present. Reduce your request rate before resuming. See the [retry rules](https://nekosia.cat/documentation?page=tos#api-retries) for server errors and access blocks. Repeated abuse or attempts to bypass limits may result in a permanent block.
 
 A 429 response alone does not establish that an attack occurred. Separately, Cloudflare firewall events that match our reporting rules may trigger [automated abuse reports](https://nekosia.cat/documentation?page=privacy-policy#abuse-reports) to AbuseIPDB or SniffCat.
 

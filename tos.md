@@ -21,9 +21,13 @@ Ayomi operates Nekosia. In these terms, "we" means Nekosia and "you" means anyon
 
 ## 1. Using Nekosia responsibly {#responsible-use}
 
-Follow the [rate limits](https://nekosia.cat/documentation?page=ratelimits) for the website, API, and CDN. If you receive an HTTP `429 Too Many Requests` response, pause your requests before retrying. Do not bypass limits or access controls, interfere with the service, or use it to harm others.
+Follow the [rate limits](https://nekosia.cat/documentation?page=ratelimits) for the website, API, and CDN. If you receive an HTTP `429 Too Many Requests` response, pause your requests and follow the [retry rules](#api-retries).
+
+**Do not evade limits or blocks.** You may use a VPN for privacy. You may not switch IP addresses, rotate proxies, VPN connections, or servers, change your `User-Agent`, or create new accounts to get around a restriction. If you think a block was a mistake, [request a review](#api-contact).
 
 Use Nekosia lawfully. Do not distribute illegal material or malware, harass others, commit fraud, or violate anyone's privacy or intellectual property rights.
+
+**Load and security testing.** Get our written permission before running load or stress tests, high-traffic performance tests, penetration tests, or automated vulnerability scans against Nekosia. You may test your integration through ordinary API requests within the published limits. If you discover a security issue, please report it privately to [support@nekosia.cat](mailto:support@nekosia.cat).
 
 ### Technical requirements {#technical-requirements}
 
@@ -52,7 +56,7 @@ See [how reporting works](https://nekosia.cat/documentation?page=privacy-policy#
 You can browse public images without an account. Some features, including bookmarks and correction requests, require you to sign in. Keep your sign-in credentials private and contact us if you suspect someone else has accessed your account.
 
 - **Profiles.** Use only content you have the right to share. Do not impersonate others or publish someone else's private information.
-- **Votes.** Do not use bots, multiple accounts, or other methods to manipulate vote totals.
+- **Votes and statistics.** Do not use bots, multiple accounts, or other methods to inflate views, manipulate votes or popularity rankings, steer recommendations through fake activity, or falsify API usage statistics. Do not automate bookmarking or following to manipulate these metrics.
 - **Corrections.** Suggest changes in good faith. When correcting an artist credit or source, include the original source if you can. We review suggestions before publishing approved changes.
 
 You can request account deletion by emailing [support@nekosia.cat](mailto:support@nekosia.cat). See [account retention](https://nekosia.cat/documentation?page=privacy-policy#retention) for details about unactivated and inactive accounts.
@@ -62,6 +66,14 @@ You can request account deletion by emailing [support@nekosia.cat](mailto:suppor
 ### Access to the API {#api-access-to-api}
 
 You can use the public API for free in noncommercial projects. Follow the [API documentation](https://nekosia.cat/documentation?page=getting-started) and the [API rate limits](https://nekosia.cat/documentation?page=ratelimits#api-nekosia-cat). The same rules apply when you use a wrapper or HTTP library.
+
+**Public proxies require our prior written permission**, even if they are free. This includes endpoints that let others forward arbitrary requests to Nekosia through your server. You may run a backend for your own app, build a Discord bot, or publish a client library. Do not use any integration to conceal the identity of the calling application or help others bypass limits or blocks.
+
+### Handling errors and retries {#api-retries}
+
+- **Rate limits.** After a `429` response, pause requests to the affected service and reduce your request rate before resuming.
+- **Retry delays.** When a response includes `Retry-After`, wait at least as long as it specifies. If you retry after repeated server errors (`5xx`), use exponential backoff, for example by doubling the delay after each failure. Limit the number of automatic retries.
+- **Access blocks.** If we block your integration, stop automatic requests to the blocked resource until the restriction expires or we lift it.
 
 ### Application identification (User-Agent) {#api-user-agent}
 
@@ -105,6 +117,10 @@ To request permission, email [support@nekosia.cat](mailto:support@nekosia.cat) w
 
 Artists and other rights holders retain their rights to their work. Access through Booru or the API, crediting an artist, and permission to use the API commercially do not grant you a license to reproduce or distribute an image. You are responsible for complying with applicable law and obtaining any permissions your use requires.
 
+**Selling artwork requires the appropriate rights.** Our commercial API approval alone does not authorize you to sell illustrations, include them in paid wallpaper packs, print them on merchandise for sale, or mint NFTs from them.
+
+**Prohibited uses.** Do not use Nekosia or images obtained through it to create or distribute content that sexualizes minors, including fictional or illustrated minors. Do not create or share sexual deepfakes of a person without their consent. These restrictions also apply to edited images.
+
 ### Direct image links and the CDN {#cdn}
 
 You may display images directly from the CDN using the URLs returned by the API in integrations that follow these terms. Do not use the CDN as a standalone file hosting service or for bulk transfers. Images may be updated or removed, and their URLs may change. Your app should handle unavailable images.
@@ -116,6 +132,8 @@ Nekosia includes AI-generated images. Tags, ratings, artist credits, source link
 ### Crediting artists {#api-artist-attribution}
 
 **When you publish an image from the API, you must credit the artist if the response includes their name.** Use `attribution.artist.username`. We strongly recommend linking to the artist's profile (`attribution.artist.profile`) and original work (`source.url`) when available.
+
+Do not claim someone else's work as your own, falsify artist credits, or deliberately remove an artist's signature or watermark. Do not strip authorship information from EXIF, IPTC, or XMP metadata to hide the origin of a work. Automatic compression or format conversion may discard metadata. If that happens, you must still provide the required artist credit when publishing the image.
 
 ### Crediting Nekosia {#api-attribution}
 
@@ -147,6 +165,8 @@ We review reports promptly and may contact you for clarification.
 Maintenance, outages, or security incidents may interrupt access. We cannot guarantee uninterrupted availability.
 
 We may change or retire endpoints, revise response formats and rate limits, add or remove categories and images, or discontinue the service. Whenever possible, we will announce significant changes in advance in the [changelog](https://nekosia.cat/documentation?page=changelog).
+
+If your integration uses a retired endpoint or causes technical problems for the service, we may ask you to update it. We will explain the issue and give you a deadline. By that date, you must update the integration or stop sending the affected requests.
 
 We may restrict access to protect the service, address violations of these terms, or comply with legal obligations. We may act without advance notice to stop abuse or block requests that violate the application identification requirement. Serious or repeated violations may lead to a permanent block.
 

@@ -17,7 +17,9 @@ This policy covers the Nekosia website, Booru, the image API, and the Anime Imag
 
 ## Requests and logs {#types-of-data-collected}
 
-When you connect, the website, API, and CDN can log your IP address, the requested path and query string, HTTP method, status, response time, `User-Agent`, and the referring URL. These URLs can contain searches, tags, usernames, and API session IDs. The website masks the values of `token` and `code` in the requested query string. This masking does not apply to referring URLs or the API and CDN access logs.
+When you connect, the website, API, and CDN can log your IP address, the requested path and query string, HTTP method, status, response time, `User-Agent`, and the referring URL. These URLs can contain searches, tags, and usernames.
+
+All three access loggers mask selected query values in both requested and referring URLs, including `token`, `code`, `password`, and the `id` value when `session=id`. Other parameters and paths remain visible. Older logs may contain unmasked values, including API session IDs, until log rotation removes them.
 
 If you develop an API client, use a project link or a working public contact email in your `User-Agent`. These details can appear in logs and [automated abuse reports](#abuse-reports). Use a random session ID and keep personal information and secrets out of URLs and headers.
 
