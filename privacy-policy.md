@@ -1,73 +1,98 @@
 ---
 title: Privacy policy
-desc: Privacy policy for Nekosia website. Learn how we protect your personal data and the principles that govern our service.
+desc: How Nekosia handles personal data on the website, Booru, image API, and Anime Images desktop app.
 tags: [privacy policy, Nekosia, API, documentation, personal data, data security, cookies]
 canonical: privacy-policy
 createdAt: 28.07.2024
-updatedAt: 20.08.2026
+updatedAt: 13.12.2026
 ---
 
 # Privacy Policy {#privacy-policy}
-Welcome to Nekosia's privacy policy. This document outlines how we collect, use, and protect your personal data when you interact with our website. We are committed to ensuring your privacy is safeguarded and maintaining transparency regarding our data practices.
 
-## §0 Definitions {#definitions}
-See the [Definitions](https://nekosia.cat/documentation?page=definitions) document to familiarize yourself with the terms used in this policy.
+This policy covers the Nekosia website, Booru, the image API, and the Anime Images desktop app. You can browse public pages and request images without creating an account.
 
-## §1 Data Administrator {#data-administrator}
-1. The Administrator is a natural person whose contact details are available on the [About](https://nekosia.cat/about) page.
-2. Data is stored on infrastructure owned and operated by the Administrator.
-3. The Nekosia Service is not affiliated with any company or organization.
+## Who is responsible {#data-administrator}
 
-## §2 Cookies {#cookies}
-1. The website uses cookies to improve its functionality. Detailed cookie policy is available at [this URL](https://nekosia.cat/documentation?page=cookies).
+**Ayomi** operates Nekosia as an individual and is the controller of the personal data described here. Email [support@nekosia.cat](mailto:support@nekosia.cat) about privacy, account deletion, or any of the rights below.
 
-## §3 Types of Data Collected {#types-of-data-collected}
-1. **IP Addresses:** We store Users' IP addresses to manage rate limits, ensure the security of the Service and API, and monitor unauthorized activities and prevent abuse.
-2. **Session Data:** We collect information about Users' sessions, such as login time, pages visited, and clicks, to improve Service functionality and offer a more personalized experience. API session data (used to avoid duplicate images) is stored for 7 days, after which it is automatically deleted.
-3. **Contact Data:** In case of Registration or Login via OAuth provider, we store the User's email address in the database. It may be used for contact regarding important Account matters.
-4. **User Data:** We store basic Account information such as username, preferences, and Account settings to enable personalized use of the Service. This data is reflected in the User's public Profile on Nekosia Booru.
-5. **Technical Data:** We collect technical information about devices used to access the Service, such as browser type and operating system. This data is processed solely based on the client user-agent and is not linked to specific Users.
+## Requests and logs {#types-of-data-collected}
 
-## §4 Email Correspondence {#email-correspondence}
-1. During registration, Users may optionally consent to receiving email correspondence related to the service.
-2. Emails are usually sent no more than once per year, if at all, and only in connection with:
-   - significant platform updates or breaking API changes,
-   - release summaries and announcements,
-   - occasional general service announcements or promotional messages about Nekosia.
-3. We do not send spam or emails on behalf of third parties.
-4. Email correspondence is infrequent and limited strictly to matters related to the Service.
-5. Consent to email correspondence may be withdrawn at any time through profile settings, the unsubscribe link included in newsletter emails, or by contacting the Administrator at the email address provided on the [About](https://nekosia.cat/about) page.
-6. To stay up to date with service updates and important API information, we recommend joining the Discord server: [discord.gg/pba76vJhcP](https://discord.gg/pba76vJhcP). All important announcements and changes appear there first.
+When you connect, the service receives your IP address and technical information needed to deliver the response. Access logs may include your IP address, the route pattern or CDN file path, request method, status, response time, User-Agent, and the referring address supplied by your browser. A referring address may include query parameters. Older logs may also contain requested URLs, searches, tags, API session IDs, and usernames.
 
-## §5 Data Processing Principles {#data-processing-principles}
-1. We do not store passwords in plain text. All passwords are encrypted and stored securely.
-2. We do not collect precise geolocation data of Users or track their location.
-3. We do not sell, rent, or share Users' personal data with third parties.
-4. All data is processed in accordance with applicable laws.
+The website access logger excludes request bodies. Older logs may still contain submitted form fields, including email addresses and messages, until the log rotation described below removes them. Avoid including private information in public fields or correction requests.
 
-## §6 Data Security {#data-security}
-1. We implement appropriate technical and organizational measures to protect Users' data from unauthorized access, loss, or destruction.
-2. We regularly review our data collection, storage, and processing practices to ensure their security.
-3. We use encryption technology to protect data during transmission.
-4. Access to data is restricted to authorized personnel who are obligated to maintain its confidentiality.
+Nekosia uses these records and short-lived request counters to operate the service, diagnose problems, enforce rate limits, and prevent abuse. The legal basis is a legitimate interest in a reliable and secure service (Article 6(1)(f) GDPR). PM2 rotates application logs on the first day of each month and when a log reaches 10 GiB. It keeps up to 5 archives per log file in addition to the current file, removing the oldest on rotation.
 
-## §7 Users' Rights {#users-rights}
-1. Users have the right to access, correct, and delete their data. They can request access to the information we hold about them at any time.
-2. Users can request to restrict the processing of their data or object to its processing.
-3. Users have the right to transfer their data to another service provider if they wish.
-4. Users can delete their Account by contacting the Administrator via email.
-5. Any requests regarding personal data should be submitted to the email address provided on the [About](https://nekosia.cat/about) page.
+## Accounts and sign-in {#accounts}
 
-## §8 Changes to the Privacy Policy {#changes-to-privacy-policy}
-1. The Administrator reserves the right to make changes to this privacy policy. Any changes will be published on this page.
-2. In the case of significant changes, Users will be notified by email.
-3. The updated privacy policy takes effect on the date it is published on the website.
+To create a local account, you provide a username, email address, and password. The service stores a bcrypt hash of the password. The service also processes activation and password reset information, account status, sign-in times, and session details. These details help keep your account secure. Without the required details, the account or selected sign-in method is unavailable.
 
-## §9 Contact {#contact}
-1. If you have any questions about the privacy policy, you can contact the administrator via email or join the Discord server.
-2. The administrator's contact details are available on the [About](https://nekosia.cat/about) page.
+If you sign in with Google, Discord, X, GitHub, Twitch, or Microsoft, the provider receives your sign-in request. Depending on the provider, Nekosia receives an account ID, username, display name, email address or verification status, avatar, and other profile information such as a GitHub profile URL and location. For X accounts without an email address, a placeholder cannot receive account notices.
 
-## §10 Final Provisions {#final-provisions}
-1. Using the Service means accepting this privacy policy.
-2. This privacy policy is an integral part of the Service's terms and conditions.
-3. Matters not regulated by this privacy policy are governed by applicable law.
+Article 6(1)(b) GDPR covers the processing needed to provide your account and the features you request. Security checks and abuse prevention rely on Article 6(1)(f).
+
+## Booru profiles, votes, and recommendations {#booru}
+
+- Your public profile can show your username, avatar, bio, and other profile information. **Bookmarks and folders are private by default for new accounts.** Existing accounts keep their previous visibility settings. You can change who can see your bookmarks and folders in your profile settings. Nekosia stores your bookmarks, folders, followed subjects, hidden tags, and display preferences to provide these features.
+- When you vote, Nekosia stores the image ID, vote, and timestamps. Signed-in votes are linked to your account. **New guest votes use a signed cookie that expires after 90 days.** The server derives a separate voting key for each image. You can change or undo a vote while the cookie is valid and available. Clearing the cookie or letting it expire does not delete the vote or its key. The service keeps them to maintain vote totals until the vote or image is removed. Earlier guest votes may still contain an IP address and session ID. The new cookie cannot recover those votes. Contact support to request removal.
+- To limit duplicate votes, Redis keeps a keyed hash derived from the IP address or IPv6 network and image ID, together with hashed voting identifiers, for up to 24 hours. Short-term counters also limit requests. Another browser voting on the same image from that network may need to complete Cloudflare Turnstile verification.
+- For personalized recommendations, the service compares tags on images you like and bookmark, and filters out images you have already rated or bookmarked. It considers up to 200 recent entries in each category of likes, dislikes, and bookmarks. The resulting preference profile is cached for up to 10 minutes. This affects which images you see. It does not result in decisions with legal or similarly significant effects.
+- If you submit a correction, Nekosia associates your account with the image and proposed changes. When Discord notifications are enabled, a notification can include your username, a thumbnail, links, and details of the changes. Approved edits can appear publicly.
+
+Nekosia uses account data to provide requested features under Article 6(1)(b). The controller’s legitimate interests under Article 6(1)(f) are preventing duplicate votes, making suggestions relevant, and maintaining an accurate catalog. Nekosia keeps account preferences and saved items until you change or delete them or the account is removed. Correction records support review and revision history. A revision can remain without the account link after account removal.
+
+## Image API {#api}
+
+The API uses the category, filters, and other options you send to choose images. If you request session tracking, it stores IDs of images returned for a category using either the supplied session ID or your IP address. This helps avoid repeats. The 7-day expiration period restarts when the corresponding history is updated. The history may reset sooner when all results have been seen. The log rotation above applies separately.
+
+Nekosia uses this information to provide the requested API functionality and prevent abuse (Article 6(1)(f), the controller’s legitimate interest in operating a useful, reliable API). Omit the session parameters if you do not want this history. If a third-party app calls Nekosia for you, its developer determines what it sends and may process data separately.
+
+## Anime Images desktop app {#anime-images}
+
+The app requests images from the Nekosia API and downloads them from the URLs returned. Under **Settings > Session Type**, you can choose No session, Session by ID (the default), or Session by IP address. In ID mode the app sends a random persistent identifier in the request URL. On Windows the identifier is stored in the current user's registry under `Software\NekosiaAPI` as `SessionId`. On other platforms it is in the `session-id` file in the app data folder. Changing modes stops use of the previous mode for new requests. It does not erase previous server logs or the local identifier.
+
+Settings, illustration records, previews, browsing history, cookies, and other browser data can remain on your computer. Use Settings to clear history, cookies, favicons, or cache. Clearing browsing history preserves your illustration collection. Browser engine cleanup varies by platform. To remove remaining local data, close the app and remove its dedicated Nekosia API data folder and, on Windows, the SessionId value described above. Keep any files you want to retain first. Separately saved downloads remain where you saved them.
+
+Sites you open in the built-in browser receive your requests and can use their own cookies. Their privacy policies apply. Nekosia cannot remotely erase files on your device.
+
+## Email and the optional newsletter {#email-correspondence}
+
+OVHcloud handles email delivery and storage. Nekosia sends service messages such as activation, password reset, and inactivity notices as part of providing and securing your account. To answer support requests and document their resolution, the controller processes your contact details, messages, and attachments based on the controller’s legitimate interest in handling correspondence (Article 6(1)(f)). The controller deletes correspondence within 5 months after closing a case, except where retention is legally required or necessary for legal claims.
+
+With your consent (Article 6(1)(a)), Nekosia may email you service news, API updates, and promotional information about Nekosia. This is optional. You can withdraw consent at any time in your profile settings, through the unsubscribe link in a newsletter, or by emailing support. Withdrawal stops future newsletters and does not affect the lawfulness of earlier processing.
+
+## Account retention {#retention}
+
+You can request account deletion at [support@nekosia.cat](mailto:support@nekosia.cat). In addition, scheduled cleanup applies to ordinary accounts without elevated roles.
+
+- A local account that was never activated becomes eligible for removal after 12 days.
+- An active account becomes eligible after 5 years of inactivity, based on account creation and last sign-in. Where the account has a reachable email address, cleanup requires an inactivity notice followed by at least 10 days without signing in. X accounts with a placeholder address cannot receive this notice.
+- These are eligibility thresholds. Cleanup runs periodically. You can request deletion without waiting for inactivity.
+
+## Service providers and international transfers {#data-processing-principles}
+
+Nekosia’s servers and local backups are in Poland. Only the controller has administrative access to these servers. Nekosia does not sell personal information.
+
+- Cloudflare handles public traffic and protects the service. Turnstile can receive your IP address, browser details, and interaction signals. Cloudflare also acts as a separate controller when improving bot detection. See the [Turnstile privacy notice](https://www.cloudflare.com/turnstile-privacy-policy/).
+- Your chosen sign-in provider, Discord for enabled correction notifications, and OVHcloud for email handle the data described above. Pages that load Google Fonts or the Ko-fi widget send technical requests to those providers, including your IP address. Public profile information is available to other visitors.
+- The controller may disclose information to public authorities if legally required (Article 6(1)(c)).
+
+External providers may process information outside the European Economic Area, including in the United States. The safeguards depend on the recipient and service. The [Cloudflare data processing agreement](https://www.cloudflare.com/cloudflare-customer-dpa/) describes applicable adequacy decisions and EU standard contractual clauses. Contact support for information about a particular transfer and how to obtain a copy of the relevant safeguards.
+
+## Cookies and browser storage {#cookies}
+
+See the [Cookies Policy](https://nekosia.cat/documentation?page=cookies) for session duration, local preferences, and removal instructions.
+
+## Your rights {#users-rights}
+
+Under the GDPR, you can request access, a copy, correction, deletion, or restriction of your personal data. Portability can apply to data you provided where automated processing is based on consent or a contract.
+
+**You may object on grounds relating to your particular situation to processing based on legitimate interests, including personalization. You can object to direct marketing at any time.**
+
+Email [support@nekosia.cat](mailto:support@nekosia.cat) with enough information to locate your data, such as your username or the approximate request time and time zone. Do not send passwords or sign-in tokens. The controller may ask for additional information if needed to verify your identity. The controller handles rights requests to comply with legal obligations (Article 6(1)(c)).
+
+The controller responds without undue delay, normally within one month. If the complexity or number of requests warrants an extension of up to two more months, the controller will explain why within the first month. You can complain to your local supervisory authority or to [Poland's data protection authority](https://uodo.gov.pl/).
+
+## Changes to this policy {#changes-to-privacy-policy}
+
+This policy is updated when practices change. A policy update does not supply consent for a new purpose.
