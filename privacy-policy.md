@@ -74,7 +74,15 @@ The app requests images from the Nekosia API and downloads them from the URLs re
 
 **Session controls.** In **Settings > Session Type**, **Copy session ID** puts your saved ID on the system clipboard. **Reset session ID** replaces it with a new random ID. The next request in ID mode uses the new ID. Resetting it leaves your selected mode and local collection unchanged. It does not erase the old [API history](#api) or server logs.
 
-**Diagnostics and network requests.** Anime Images writes diagnostic logs locally. It does not automatically upload those files, crash reports, or a copy of your browsing history to Nekosia. Loading images, including startup images and notification previews, can send requests to the API and CDN. The app identifies itself by name and version in its HTTP requests. Our [request logging practices](#types-of-data-collected) apply to these requests.
+**Network requests.** Loading images, including startup images and notification previews, can send requests to the API and CDN. The app identifies itself by name and version in its HTTP requests. Our [request logging practices](#types-of-data-collected) apply to these requests.
+
+**Automatic error reports.** Anime Images automatically sends reports of crashes and other errors to BugSnag, a service provided by SmartBear. We use these reports to diagnose and fix problems even when the app keeps running. Choosing **No session** for the image API does not turn off error reporting.
+
+Reports can include the operation that failed, the error type and code, and a stack trace showing method names, source file names, and line numbers. They also include the app, operating system, and .NET versions, system and process architecture, regional settings, and the time of the error in UTC and local time with your time zone. SmartBear receives your IP address when the app connects to BugSnag.
+
+The app keeps diagnostic logs on your device. It excludes log files, raw exception messages, full source file paths, browsing history, and your Nekosia session ID from error reports. Clearing local data does not delete reports already sent. How long reports remain available depends on the [BugSnag plan we use](https://www.bugsnag.com/pricing/).
+
+We rely on our legitimate interest in keeping the app reliable (Article 6(1)(f)). See [your right to object](#users-rights) and [international transfers](#data-processing-principles). [SmartBear's data processing addendum](https://smartbear.com/legal/data-processing-addendum/) describes its safeguards for personal data.
 
 **Local data.** Under **Settings > Cache & Data Management**, you can clear browsing history without deleting your illustration collection. **Clear local data** also removes the collection records, generated image and collection pages, and favicons. It resets your session ID and asks the built-in browser to clear its data, including cookies and cache. Some browser data may remain depending on the platform. You may need to sign in again.
 
