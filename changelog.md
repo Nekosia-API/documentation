@@ -18,7 +18,6 @@ Entries are sorted from newest to oldest. Labels: `[WWW]`, `[API]`, `[CDN]`, `[C
 1. Added the optional `hideAI` parameter to `GET /api/v1/images/:category`. Set `hideAI=true` to exclude images marked as AI-generated. Omitting the parameter or setting it to `false` keeps the default behavior.
 
 ### [WWW] [API] Terms and privacy updates {#terms-20261213}
-
 1. Automated API requests must identify the application and version, with a working project URL or a public, monitored contact email. Existing integrations have 30 days from publication to comply. See [examples and exceptions](https://nekosia.cat/documentation?page=tos#api-user-agent).
 2. The [Terms of Service](https://nekosia.cat/documentation?page=tos) prohibit scraping, bulk downloads, and AI training. They also clarify the rules for donations, commercial projects, and direct image links.
 3. The [Privacy Policy](https://nekosia.cat/documentation?page=privacy-policy) and [Cookies Policy](https://nekosia.cat/documentation?page=cookies) explain request logging, automated abuse reports, registration checks, and browser storage.
