@@ -4,7 +4,7 @@ desc: Detailed version history of Nekosia API, including updates, new features, 
 tags: [changelog, changelogs, nekosia changelog, nekosia api changelog, nekosia api version history, nekosia version history, nekosia api docs changelog, version history, api updates, nekosia updates]
 canonical: changelog
 createdAt: 28.07.2024
-updatedAt: 13.12.2026
+updatedAt: 14.12.2026
 ---
 
 # Changelog {#changelog}
@@ -13,6 +13,9 @@ Not all changes are documented here; we record only the most significant ones th
 We use [semantic versioning](https://nekosia.cat/documentation?page=introduction#semver).
 
 Entries are sorted from newest to oldest. Labels: `[WWW]`, `[API]`, `[CDN]`, `[CRON]`.
+
+### [API] v1.5.0+20261214 {#api-20261214}
+1. Added the optional `hideAI` parameter to `GET /api/v1/images/:category`. Set `hideAI=true` to exclude images marked as AI-generated. Omitting the parameter or setting it to `false` keeps the default behavior.
 
 ### [WWW] [API] Terms and privacy updates {#terms-20261213}
 

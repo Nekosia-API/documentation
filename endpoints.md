@@ -4,7 +4,7 @@ desc: Explore Nekosia's API documentation for seamless access to diverse anime i
 tags: [nekosia, api, nekosia api, api endpoints, api documentation, image access, session management, image tags, API versions, base URL, category tags, shadow category, API sessions]
 canonical: endpoints
 createdAt: 28.07.2024
-updatedAt: 10.10.2026
+updatedAt: 14.12.2026
 ---
 
 # API Endpoints Overview {#endpoints-overview}
@@ -32,13 +32,14 @@ All API requests should be directed to the base URL [`api.nekosia.cat/api/v1`](h
 This endpoint allows you to fetch random images from a selected category.
 
 ### Parameters {#parameters}
-> `/images/:category?count={int}&additionalTags={string}&blacklistedTags={string}&rating={string}&session={string}&id={string}`
+> `/images/:category?count={int}&additionalTags={string}&blacklistedTags={string}&rating={string}&hideAI={boolean}&session={string}&id={string}`
 - `:category` - Check the available tags on [our Booru page](https://nekosia.cat/booru/tags). Each image is assigned to one main category.
 - `?count` (default: `1`) - The number of images to fetch (default: 1, maximum: 20). The higher the number, the longer the server response time (in milliseconds).
 - `&additionalTags` - Additional tags to include when searching for images, separated by commas (up to 20).
 - `&blacklistedTags` - Tags to exclude from the search results, separated by commas (up to 20).
 
 Tags and the category are case-insensitive, and spaces or underscores work like hyphens (`Cat_Girl` is the same as `catgirl`). Known aliases resolve to their tag, for example `neko` and `cat-girl` to `catgirl`. A tag that cannot be a valid tag returns a `400` error naming the parameter.
+- `&hideAI` (default: `false`) - Set to `true` to exclude images marked as AI-generated. Unlabeled images may still appear.
 - `&rating` (default: `safe`) - Filters images by content rating. Accepted values: `safe` and `suggestive`. Any other value returns a `400` error. See [Content Ratings](https://nekosia.cat/documentation?page=introduction#content-ratings) for more details.
 - `&session` - Optional session type used to avoid duplicates. Accepted values: `ip` and `id`.
 - `&id` - Optional session identifier used when `session=id`.
