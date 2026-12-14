@@ -4,12 +4,19 @@ desc: How Nekosia handles personal data on the website, Booru, image API, and An
 tags: [privacy policy, Nekosia, API, documentation, personal data, data security, cookies]
 canonical: privacy-policy
 createdAt: 28.07.2024
-updatedAt: 13.12.2026
+updatedAt: 14.12.2026
 ---
 
 # Privacy Policy {#privacy-policy}
 
 This policy covers the Nekosia website, Booru, the image API, and the Anime Images desktop app. You can browse public pages and request images without creating an account.
+
+## What we don't do {#what-we-dont-do}
+
+- We don't sell your personal data.
+- We don't use advertising trackers or build advertising profiles from your searches, votes, or bookmarks. We use likes and bookmarks for [Booru recommendations](#booru).
+- We don't track your activity across unrelated websites. The desktop app can keep a local history of pages you open in its built-in browser.
+- We don't require an account to browse public images or use the public image API.
 
 ## Who is responsible {#data-administrator}
 
@@ -65,9 +72,15 @@ Nekosia uses this information to provide the requested API functionality and pre
 
 The app requests images from the Nekosia API and downloads them from the URLs returned. Under **Settings > Session Type**, you can choose No session, Session by ID (the default), or Session by IP address. In ID mode the app sends a random persistent identifier in the request URL. On Windows the identifier is stored in the current user's registry under `Software\NekosiaAPI` as `SessionId`. On other platforms it is in the `session-id` file in the app data folder. Changing modes stops use of the previous mode for new requests. It does not erase previous server logs or the local identifier.
 
-Settings, illustration records, previews, browsing history, cookies, and other browser data can remain on your computer. Use Settings to clear history, cookies, favicons, or cache. Clearing browsing history preserves your illustration collection. Browser engine cleanup varies by platform. To remove remaining local data, close the app and remove its dedicated Nekosia API data folder and, on Windows, the SessionId value described above. Keep any files you want to retain first. Separately saved downloads remain where you saved them.
+**Session controls.** In **Settings > Session Type**, **Copy session ID** puts your saved ID on the system clipboard. **Reset session ID** replaces it with a new random ID. The next request in ID mode uses the new ID. Resetting it leaves your selected mode and local collection unchanged. It does not erase the old [API history](#api) or server logs.
 
-Sites you open in the built-in browser receive your requests and can use their own cookies. Their privacy policies apply. Nekosia cannot remotely erase files on your device.
+**Diagnostics and network requests.** Anime Images writes diagnostic logs locally. It does not automatically upload those files, crash reports, or a copy of your browsing history to Nekosia. Loading images, including startup images and notification previews, can send requests to the API and CDN. The app identifies itself by name and version in its HTTP requests. Our [request logging practices](#types-of-data-collected) apply to these requests.
+
+**Local data.** Under **Settings > Cache & Data Management**, you can clear browsing history without deleting your illustration collection. **Clear local data** also removes the collection records, generated image and collection pages, and favicons. It resets your session ID and asks the built-in browser to clear its data, including cookies and cache. Some browser data may remain depending on the platform. You may need to sign in again.
+
+This action keeps your settings, diagnostic logs, and separately downloaded files. To remove remaining app files, close the app and remove its dedicated Nekosia API data folder and, on Windows, the SessionId value described above. Keep any files you want to retain first.
+
+Sites you open in the built-in browser receive your requests and can use their own cookies. The app may also contact those sites to retrieve their icons. Their privacy policies apply. Nekosia cannot remotely erase files on your device.
 
 ## Email and the optional newsletter {#email-correspondence}
 
@@ -85,7 +98,7 @@ You can request account deletion at [support@nekosia.cat](mailto:support@nekosia
 
 ## Service providers and international transfers {#data-processing-principles}
 
-Nekosia’s servers and local backups are in Poland. Only the controller has administrative access to these servers. Nekosia does not sell personal information.
+Nekosia’s servers and local backups are in Poland. Only the controller has administrative access to these servers.
 
 - Cloudflare handles public traffic and protects the service. Turnstile can receive your IP address, browser details, and interaction signals. Cloudflare also acts as a separate controller when improving bot detection. See the [Turnstile privacy notice](https://www.cloudflare.com/turnstile-privacy-policy/).
 - The registration page loads [hCaptcha](https://www.hcaptcha.com/privacy) to prevent automated sign-ups. Your browser contacts hCaptcha, and Nekosia sends your IP address and challenge response to hCaptcha for verification. The legal basis is the controller's legitimate interest in preventing abuse (Article 6(1)(f)).
